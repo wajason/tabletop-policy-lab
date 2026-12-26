@@ -1,0 +1,502 @@
+[
+ [
+  "Final result (simulator of 14 December, seed 42, 256 episodes)",
+  "Cutlery arrangement",
+  "243/256 = 94.9%  [91.5, 97.0]"
+ ],
+ [
+  "Final result (simulator of 14 December, seed 42, 256 episodes)",
+  "Two blocks in order",
+  "239/256 = 93.4%  [89.6, 95.8]"
+ ],
+ [
+  "Final result (simulator of 14 December, seed 42, 256 episodes)",
+  "Instructed pick: block released and at rest",
+  "256/256 = 100.0%  [98.5, 100.0]"
+ ],
+ [
+  "Two blocks in order: outcome of the 256 final episodes",
+  "Second block first",
+  "0"
+ ],
+ [
+  "Two blocks in order: outcome of the 256 final episodes",
+  "Block that is not named in the box",
+  "1"
+ ],
+ [
+  "Two blocks in order: outcome of the 256 final episodes",
+  "Both in the box, not released or not at rest",
+  "1"
+ ],
+ [
+  "Two blocks in order: outcome of the 256 final episodes",
+  "Only the first block in the box",
+  "14"
+ ],
+ [
+  "Two blocks in order: outcome of the 256 final episodes",
+  "No block in the box",
+  "1"
+ ],
+ [
+  "Two blocks in order: outcome of the 256 final episodes",
+  "Order b>g",
+  "55/56 = 98.2%  [90.6, 99.7]"
+ ],
+ [
+  "Two blocks in order: outcome of the 256 final episodes",
+  "Order b>r",
+  "38/39 = 97.4%  [86.8, 99.5]"
+ ],
+ [
+  "Two blocks in order: outcome of the 256 final episodes",
+  "Order g>b",
+  "39/39 = 100.0%  [91.0, 100.0]"
+ ],
+ [
+  "Two blocks in order: outcome of the 256 final episodes",
+  "Order g>r",
+  "39/39 = 100.0%  [91.0, 100.0]"
+ ],
+ [
+  "Two blocks in order: outcome of the 256 final episodes",
+  "Order r>b",
+  "42/43 = 97.7%  [87.9, 99.6]"
+ ],
+ [
+  "Two blocks in order: outcome of the 256 final episodes",
+  "Order r>g",
+  "26/40 = 65.0%  [49.5, 77.9]"
+ ],
+ [
+  "Two blocks in order: outcome of the 256 final episodes",
+  "Blocks referred to by name",
+  "122/125 = 97.6%  [93.2, 99.2]"
+ ],
+ [
+  "Two blocks in order: outcome of the 256 final episodes",
+  "Blocks referred to by colour",
+  "117/131 = 89.3%  [82.9, 93.5]"
+ ],
+ [
+  "Three policy models (simulator of 14 December, seed 7, the same starts for every model)",
+  "Cutlery arrangement: Diffusion Policy",
+  "61/64 = 95.3%  [87.1, 98.4]"
+ ],
+ [
+  "Three policy models (simulator of 14 December, seed 7, the same starts for every model)",
+  "Cutlery arrangement: ACT",
+  "52/64 = 81.3%  [70.0, 88.9]"
+ ],
+ [
+  "Three policy models (simulator of 14 December, seed 7, the same starts for every model)",
+  "Cutlery arrangement: SmolVLA",
+  "39/64 = 60.9%  [48.7, 71.9]"
+ ],
+ [
+  "Three policy models (simulator of 14 December, seed 7, the same starts for every model)",
+  "Cutlery arrangement: ACT -> Diffusion Policy",
+  "52 -> 61 of 64, exact McNemar p = 0.022"
+ ],
+ [
+  "Three policy models (simulator of 14 December, seed 7, the same starts for every model)",
+  "Cutlery arrangement: SmolVLA -> Diffusion Policy",
+  "39 -> 61 of 64, exact McNemar p = 1e-05"
+ ],
+ [
+  "Three policy models (simulator of 14 December, seed 7, the same starts for every model)",
+  "Two blocks in order: Diffusion Policy",
+  "64/64 = 100.0%  [94.3, 100.0]"
+ ],
+ [
+  "Three policy models (simulator of 14 December, seed 7, the same starts for every model)",
+  "Two blocks in order: ACT",
+  "43/64 = 67.2%  [55.0, 77.4]"
+ ],
+ [
+  "Three policy models (simulator of 14 December, seed 7, the same starts for every model)",
+  "Two blocks in order: SmolVLA",
+  "37/64 = 57.8%  [45.6, 69.1]"
+ ],
+ [
+  "Three policy models (simulator of 14 December, seed 7, the same starts for every model)",
+  "Two blocks in order: ACT -> Diffusion Policy",
+  "43 -> 64 of 64, exact McNemar p = 9.5e-07"
+ ],
+ [
+  "Three policy models (simulator of 14 December, seed 7, the same starts for every model)",
+  "Two blocks in order: SmolVLA -> Diffusion Policy",
+  "37 -> 64 of 64, exact McNemar p = 1.5e-08"
+ ],
+ [
+  "Program that demonstrates two blocks in order",
+  "128 attempts, seed 42041",
+  "128/128 = 100.0%  [97.1, 100.0]"
+ ],
+ [
+  "Earlier simulator version of 27 November (seed 42, 256 episodes; the sections below also use it)",
+  "Cutlery arrangement",
+  "248/256 = 96.9%  [94.0, 98.4]"
+ ],
+ [
+  "Earlier simulator version of 27 November (seed 42, 256 episodes; the sections below also use it)",
+  "Instructed pick",
+  "256/256 = 100.0%  [98.5, 100.0]"
+ ],
+ [
+  "Metrics of the final cutlery policy",
+  "First grasp holds: fork, knife",
+  "243/256, 243/256"
+ ],
+ [
+  "Metrics of the final cutlery policy",
+  "Lifted: fork, knife",
+  "251/256, 250/256"
+ ],
+ [
+  "Metrics of the final cutlery policy",
+  "Placed: fork, knife",
+  "249/256, 248/256"
+ ],
+ [
+  "Metrics of the final cutlery policy",
+  "Two pieces grasped at once",
+  "0/256"
+ ],
+ [
+  "Metrics of the final cutlery policy",
+  "Kept while carried",
+  "501/501"
+ ],
+ [
+  "Metrics of the final cutlery policy",
+  "Fork placement error, median / 95%",
+  "0.56 / 1.18 cm"
+ ],
+ [
+  "Metrics of the final cutlery policy",
+  "Plate moved more than 1 cm / 3 cm",
+  "5 / 2"
+ ],
+ [
+  "Metrics of the final cutlery policy",
+  "Time of a success, median / 95%",
+  "14.95 / 16.29 s"
+ ],
+ [
+  "Metrics of the final pick policy",
+  "Named block taken first",
+  "256/256"
+ ],
+ [
+  "Metrics of the final pick policy",
+  "First grasp holds",
+  "247/256"
+ ],
+ [
+  "Metrics of the final pick policy",
+  "Lifted",
+  "256/256"
+ ],
+ [
+  "Metrics of the final pick policy",
+  "Placed in the box",
+  "256/256"
+ ],
+ [
+  "Metrics of the final pick policy",
+  "Other blocks not moved",
+  "256/256"
+ ],
+ [
+  "Metrics of the final pick policy",
+  "Kept while carried",
+  "256/256"
+ ],
+ [
+  "Metrics of the final pick policy",
+  "Time of a success, median / 95%",
+  "8.93 / 11.56 s"
+ ],
+ [
+  "Success by coverage of the start (cutlery, areas 3 cm wider, seed 7)",
+  "Final policy: in distribution",
+  "38/42 = 90.5%  [77.9, 96.2]"
+ ],
+ [
+  "Success by coverage of the start (cutlery, areas 3 cm wider, seed 7)",
+  "Final policy: joint gap",
+  "5/8 = 62.5%  [30.6, 86.3]"
+ ],
+ [
+  "Success by coverage of the start (cutlery, areas 3 cm wider, seed 7)",
+  "Final policy: outside",
+  "51/78 = 65.4%  [54.3, 75.0]"
+ ],
+ [
+  "Success by coverage of the start (cutlery, areas 3 cm wider, seed 7)",
+  "Second-round policy, same groups: in distribution",
+  "37/42 = 88.1%  [75.0, 94.8]"
+ ],
+ [
+  "Success by coverage of the start (cutlery, areas 3 cm wider, seed 7)",
+  "Second-round policy, same groups: joint gap",
+  "5/8 = 62.5%  [30.6, 86.3]"
+ ],
+ [
+  "Success by coverage of the start (cutlery, areas 3 cm wider, seed 7)",
+  "Second-round policy, same groups: outside",
+  "59/78 = 75.6%  [65.1, 83.8]"
+ ],
+ [
+  "First against second round of demonstrations (seed 7, same starts)",
+  "Cutlery, public areas",
+  "121 -> 123 of 128, exact McNemar p = 0.73"
+ ],
+ [
+  "First against second round of demonstrations (seed 7, same starts)",
+  "Cutlery, areas 3 cm wider",
+  "94 -> 101 of 128, exact McNemar p = 0.17"
+ ],
+ [
+  "First against second round of demonstrations (seed 7, same starts)",
+  "Instructed pick",
+  "127 -> 128 of 128, exact McNemar p = 1"
+ ],
+ [
+  "First against second round of demonstrations (seed 7, same starts)",
+  "Pick, without -> with the text",
+  "20 -> 60 of 64, exact McNemar p = 1.8e-12"
+ ],
+ [
+  "Demonstrations decide (object positions as input, seed 7, 256 episodes)",
+  "Original demonstrator and configuration",
+  "43/256 = 16.8%  [12.7, 21.9]"
+ ],
+ [
+  "Demonstrations decide (object positions as input, seed 7, 256 episodes)",
+  "Original demonstrator, wider area",
+  "168/256 = 65.6%  [59.6, 71.2]"
+ ],
+ [
+  "Demonstrations decide (object positions as input, seed 7, 256 episodes)",
+  "Demonstrator v4",
+  "213/256 = 83.2%  [78.1, 87.3]"
+ ],
+ [
+  "Demonstrations decide (object positions as input, seed 7, 256 episodes)",
+  "v5",
+  "105/256 = 41.0%  [35.2, 47.1]"
+ ],
+ [
+  "Demonstrations decide (object positions as input, seed 7, 256 episodes)",
+  "v5, hand pushed",
+  "189/256 = 73.8%  [68.1, 78.8]"
+ ],
+ [
+  "Demonstrations decide (object positions as input, seed 7, 256 episodes)",
+  "v6, first version",
+  "178/256 = 69.5%  [63.6, 74.8]"
+ ],
+ [
+  "Demonstrations decide (object positions as input, seed 7, 256 episodes)",
+  "v6",
+  "243/256 = 94.9%  [91.5, 97.0]"
+ ],
+ [
+  "Demonstrations decide (object positions as input, seed 7, 256 episodes)",
+  "v6, hand pushed",
+  "252/256 = 98.4%  [96.1, 99.4]"
+ ],
+ [
+  "Demonstrations decide (object positions as input, seed 7, 256 episodes)",
+  "v6b",
+  "252/256 = 98.4%  [96.1, 99.4]"
+ ],
+ [
+  "Demonstrations decide (object positions as input, seed 7, 256 episodes)",
+  "v6b, hand pushed (used for the images)",
+  "255/256 = 99.6%  [97.8, 99.9]"
+ ],
+ [
+  "The program that demonstrates (256 attempts on starts that no decision used: wider area, public area)",
+  "v1, the original",
+  "35.9%, 40.6%"
+ ],
+ [
+  "The program that demonstrates (256 attempts on starts that no decision used: wider area, public area)",
+  "v2",
+  "41.0%, 50.4%"
+ ],
+ [
+  "The program that demonstrates (256 attempts on starts that no decision used: wider area, public area)",
+  "v3",
+  "83.2%, 95.3%"
+ ],
+ [
+  "The program that demonstrates (256 attempts on starts that no decision used: wider area, public area)",
+  "v4",
+  "91.4%, 95.3%"
+ ],
+ [
+  "The program that demonstrates (256 attempts on starts that no decision used: wider area, public area)",
+  "v5",
+  "99.2%, 100.0%"
+ ],
+ [
+  "The program that demonstrates (256 attempts on starts that no decision used: wider area, public area)",
+  "v6",
+  "100.0%, 100.0%"
+ ],
+ [
+  "The program that demonstrates (256 attempts on starts that no decision used: wider area, public area)",
+  "v6b (used)",
+  "99.6%, 100.0%"
+ ],
+ [
+  "Checks of the final data v6b (object positions as input, seed 7, 256 episodes)",
+  "First 100 of the 400 episodes",
+  "251/256 = 98.0%  [95.5, 99.2]"
+ ],
+ [
+  "Checks of the final data v6b (object positions as input, seed 7, 256 episodes)",
+  "First 200 episodes",
+  "253/256 = 98.8%  [96.6, 99.6]"
+ ],
+ [
+  "Checks of the final data v6b (object positions as input, seed 7, 256 episodes)",
+  "All 400, second training seed",
+  "251/256 = 98.0%  [95.5, 99.2]"
+ ],
+ [
+  "Checks of the final data v6b (object positions as input, seed 7, 256 episodes)",
+  "Stricter criterion: put down and released",
+  "247/256 = 96.5%  [93.5, 98.1]"
+ ],
+ [
+  "Checks of the final data v6b (object positions as input, seed 7, 256 episodes)",
+  "Stricter criterion, 4 steps per inference",
+  "248/256 = 96.9%  [94.0, 98.4]"
+ ],
+ [
+  "Checks of the final data v6b (object positions as input, seed 7, 256 episodes)",
+  "Stricter criterion, 2 steps per inference",
+  "231/256 = 90.2%  [86.0, 93.3]"
+ ],
+ [
+  "Checks of the final data v6b (object positions as input, seed 7, 256 episodes)",
+  "8 -> 2 steps per inference",
+  "254 -> 255 of 256, exact McNemar p = 1"
+ ],
+ [
+  "Checks of the final data v6b (object positions as input, seed 7, 256 episodes)",
+  "v4, areas 3 cm wider: inside the coverage",
+  "64/78 = 82.1%  [72.1, 89.0]"
+ ],
+ [
+  "Checks of the final data v6b (object positions as input, seed 7, 256 episodes)",
+  "v4, areas 3 cm wider: outside the coverage",
+  "112/178 = 62.9%  [55.6, 69.7]"
+ ],
+ [
+  "Checks of the final data v6b (object positions as input, seed 7, 256 episodes)",
+  "v6b, areas 3 cm wider: inside the coverage",
+  "72/78 = 92.3%  [84.2, 96.4]"
+ ],
+ [
+  "Checks of the final data v6b (object positions as input, seed 7, 256 episodes)",
+  "v6b, areas 3 cm wider: outside the coverage",
+  "127/178 = 71.3%  [64.3, 77.5]"
+ ],
+ [
+  "Does the pick policy read the text? (object positions as input, seed 7)",
+  "Without the text",
+  "88/256 = 34.4%  [28.8, 40.4]"
+ ],
+ [
+  "Does the pick policy read the text? (object positions as input, seed 7)",
+  "With the text, embedding x sqrt(384)",
+  "193/256 = 75.4%  [69.8, 80.3]"
+ ],
+ [
+  "Does the pick policy read the text? (object positions as input, seed 7)",
+  "With the text, unit length",
+  "253/256 = 98.8%  [96.6, 99.6]"
+ ],
+ [
+  "Does the pick policy read the text? (object positions as input, seed 7)",
+  "The same, stricter criterion: released and at rest in the box for 1 s",
+  "251/256 = 98.0%  [95.5, 99.2]"
+ ],
+ [
+  "Where each block was the target (same coverage on all other axes)",
+  "Nearest row only",
+  "138/256 = 53.9%  [47.8, 59.9]"
+ ],
+ [
+  "Where each block was the target (same coverage on all other axes)",
+  "Nearest two rows",
+  "212/256 = 82.8%  [77.7, 86.9]"
+ ],
+ [
+  "Where each block was the target (same coverage on all other axes)",
+  "Whole area",
+  "235/256 = 91.8%  [87.8, 94.6]"
+ ],
+ [
+  "Where each block was the target (same coverage on all other axes)",
+  "Nearest row -> whole area",
+  "138 -> 235 of 256, exact McNemar p = 3.7e-22"
+ ],
+ [
+  "Fork and knife close together: recorded or not (other coverage equal)",
+  "Close starts, training seed 1000",
+  "recorded 109/137 = 79.6%, not recorded 104/137 = 75.9%, p = 0.47"
+ ],
+ [
+  "Fork and knife close together: recorded or not (other coverage equal)",
+  "Other starts, training seed 1000",
+  "recorded 365/375 = 97.3%, not recorded 369/375 = 98.4%, p = 0.45"
+ ],
+ [
+  "Fork and knife close together: recorded or not (other coverage equal)",
+  "Close starts, training seed 2000",
+  "recorded 112/137 = 81.8%, not recorded 111/137 = 81.0%, p = 1"
+ ],
+ [
+  "Fork and knife close together: recorded or not (other coverage equal)",
+  "Other starts, training seed 2000",
+  "recorded 374/375 = 99.7%, not recorded 370/375 = 98.7%, p = 0.22"
+ ],
+ [
+  "Only the text of a recorded picture is changed (offline)",
+  "First-round policy: hand moves to the new block",
+  "372/384; all six in 54 of 64 episodes"
+ ],
+ [
+  "Only the text of a recorded picture is changed (offline)",
+  "Final policy: hand moves to the new block",
+  "375/384; all six in 56 of 64 episodes"
+ ],
+ [
+  "Sentences that were never trained (choice of the block, offline)",
+  "The six trained sentences",
+  "1151/1152 = 99.9%"
+ ],
+ [
+  "Sentences that were never trained (choice of the block, offline)",
+  "New sentences, trained words",
+  "1423/1728 = 82.3%"
+ ],
+ [
+  "Sentences that were never trained (choice of the block, offline)",
+  "Synonyms",
+  "432/1152 = 37.5%"
+ ],
+ [
+  "Sentences that were never trained (choice of the block, offline)",
+  "Two blocks mentioned",
+  "483/1152 = 41.9%"
+ ]
+]

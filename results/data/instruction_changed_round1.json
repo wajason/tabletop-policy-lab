@@ -1,0 +1,43 @@
+{
+ "frames": 192,
+ "episodes": 64,
+ "all": {
+  "towards_named": [
+   372,
+   384
+  ],
+  "median_shift_cm": 4.057428925521578,
+  "median_cos": 0.9203693605092924
+ },
+ "0.5 s": {
+  "towards_named": [
+   117,
+   128
+  ],
+  "median_shift_cm": 2.8085951630992128,
+  "median_cos": 0.6637648164903409
+ },
+ "1.0 s": {
+  "towards_named": [
+   127,
+   128
+  ],
+  "median_shift_cm": 4.378738323451796,
+  "median_cos": 0.9510828793447164
+ },
+ "1.5 s": {
+  "towards_named": [
+   128,
+   128
+  ],
+  "median_shift_cm": 4.509237521042943,
+  "median_cos": 0.9664957919670407
+ },
+ "by_episode": {
+  "all_shifts_right": 54,
+  "interval": [
+   0.9479166666666667,
+   0.9869791666666666
+  ]
+ }
+}

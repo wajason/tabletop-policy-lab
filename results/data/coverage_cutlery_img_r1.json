@@ -1,0 +1,475 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "store": "stores/cutlery_img_r1",
+      "spec": "image_augmentation",
+      "spec_path": "my_specs/cutlery_arrangement/image_augmentation.ttl",
+      "num_episodes": 377,
+      "errors": [],
+      "violations": [],
+      "warnings": [],
+      "axes": [
+        {
+          "axis": "image_augmentation",
+          "findings": [],
+          "coverage": [
+            {
+              "light": "rect_light",
+              "req": {
+                "iri": "http://taica.course/cp/data/cutlery_img_r1/spec/image_augmentation/rect_light_requirement",
+                "light": "rect_light",
+                "i0": 2000.0,
+                "i1": 9000.0,
+                "t0": 2700.0,
+                "t1": 7000.0,
+                "ni": 4,
+                "nt": 3,
+                "min_episodes": 5
+              },
+              "counts": [
+                [
+                  27,
+                  29,
+                  38,
+                  28
+                ],
+                [
+                  28,
+                  29,
+                  32,
+                  33
+                ],
+                [
+                  21,
+                  36,
+                  41,
+                  35
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "store": "stores/cutlery_img_r1",
+      "spec": "object_pose",
+      "spec_path": "my_specs/cutlery_arrangement/object_pose.ttl",
+      "num_episodes": 377,
+      "errors": [],
+      "violations": [],
+      "warnings": [],
+      "axes": [
+        {
+          "axis": "object_pose",
+          "findings": [],
+          "coverage": [
+            {
+              "object_name": "fork",
+              "x_range": [
+                6.97,
+                7.13
+              ],
+              "y_range": [
+                3.0,
+                3.13
+              ],
+              "min_episodes_per_cell": 3,
+              "counts": [
+                [
+                  29,
+                  41,
+                  33,
+                  34
+                ],
+                [
+                  34,
+                  33,
+                  32,
+                  27
+                ],
+                [
+                  29,
+                  26,
+                  26,
+                  33
+                ]
+              ]
+            },
+            {
+              "object_name": "knife",
+              "x_range": [
+                6.87,
+                7.03
+              ],
+              "y_range": [
+                3.07,
+                3.23
+              ],
+              "min_episodes_per_cell": 3,
+              "counts": [
+                [
+                  26,
+                  28,
+                  33,
+                  19
+                ],
+                [
+                  20,
+                  26,
+                  21,
+                  17
+                ],
+                [
+                  25,
+                  22,
+                  19,
+                  25
+                ],
+                [
+                  27,
+                  21,
+                  26,
+                  22
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "store": "stores/cutlery_img_r1",
+      "spec": "object_property",
+      "spec_path": "my_specs/cutlery_arrangement/object_property.ttl",
+      "num_episodes": 377,
+      "errors": [],
+      "violations": [],
+      "warnings": [],
+      "axes": [
+        {
+          "axis": "object_property",
+          "findings": [],
+          "coverage": [
+            {
+              "req": {
+                "iri": "http://taica.course/cp/data/cutlery_img_r1/spec/object_property/fork_reference_requirement",
+                "obj": "fork",
+                "min_episodes": 40,
+                "references": [
+                  {
+                    "iri": "http://taica.course/cp/data/cutlery_img_r1/spec/object_property/fork_by_name",
+                    "phrase": "fork",
+                    "kind": "name",
+                    "min_episodes": 40
+                  },
+                  {
+                    "iri": "http://taica.course/cp/data/cutlery_img_r1/spec/object_property/fork_by_color",
+                    "phrase": "pink object",
+                    "kind": "color",
+                    "min_episodes": 40
+                  }
+                ]
+              },
+              "counts": {
+                "pink object": 177,
+                "fork": 200
+              },
+              "unrecognized": 0,
+              "color": [
+                1.87,
+                0.4,
+                1.88
+              ]
+            },
+            {
+              "req": {
+                "iri": "http://taica.course/cp/data/cutlery_img_r1/spec/object_property/knife_reference_requirement",
+                "obj": "knife",
+                "min_episodes": 40,
+                "references": [
+                  {
+                    "iri": "http://taica.course/cp/data/cutlery_img_r1/spec/object_property/knife_by_name",
+                    "phrase": "knife",
+                    "kind": "name",
+                    "min_episodes": 40
+                  },
+                  {
+                    "iri": "http://taica.course/cp/data/cutlery_img_r1/spec/object_property/knife_by_color",
+                    "phrase": "orange object",
+                    "kind": "color",
+                    "min_episodes": 40
+                  }
+                ]
+              },
+              "counts": {
+                "orange object": 177,
+                "knife": 200
+              },
+              "unrecognized": 0,
+              "color": [
+                2.0,
+                0.4,
+                0.0
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "store": "stores/cutlery_img_r1",
+      "spec": "object_relation",
+      "spec_path": "my_specs/cutlery_arrangement/object_relation.ttl",
+      "num_episodes": 377,
+      "errors": [],
+      "violations": [],
+      "warnings": [
+        {
+          "severity": "Warning",
+          "message": "offset fork - knife lies outside its rectangle in 86 episode(s); they do not count",
+          "focus_nodes": [
+            "http://taica.course/cp/data/cutlery_img_r1/episode/9",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/14",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/18",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/19",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/20",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/27",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/28",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/36",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/37",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/38",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/49",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/58",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/62",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/66",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/71",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/72",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/81",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/83",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/85",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/91",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/99",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/104",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/111",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/113",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/115",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/123",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/126",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/131",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/133",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/135",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/151",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/152",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/157",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/175",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/182",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/186",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/190",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/193",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/199",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/206",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/207",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/208",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/209",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/218",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/222",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/225",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/226",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/229",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/242",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/245",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/254",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/257",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/259",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/262",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/265",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/267",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/268",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/269",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/270",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/278",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/281",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/282",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/288",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/289",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/294",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/295",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/296",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/299",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/304",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/306",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/309",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/310",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/312",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/318",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/319",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/331",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/333",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/347",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/352",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/354",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/355",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/356",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/357",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/365",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/366",
+            "http://taica.course/cp/data/cutlery_img_r1/episode/367"
+          ],
+          "verifier": "object_relation"
+        }
+      ],
+      "axes": [
+        {
+          "axis": "object_relation",
+          "findings": [
+            {
+              "severity": "Warning",
+              "message": "offset fork - knife lies outside its rectangle in 86 episode(s); they do not count",
+              "focus_nodes": [
+                "http://taica.course/cp/data/cutlery_img_r1/episode/9",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/14",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/18",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/19",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/20",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/27",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/28",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/36",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/37",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/38",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/49",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/58",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/62",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/66",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/71",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/72",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/81",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/83",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/85",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/91",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/99",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/104",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/111",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/113",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/115",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/123",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/126",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/131",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/133",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/135",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/151",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/152",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/157",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/175",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/182",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/186",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/190",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/193",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/199",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/206",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/207",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/208",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/209",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/218",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/222",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/225",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/226",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/229",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/242",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/245",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/254",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/257",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/259",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/262",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/265",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/267",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/268",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/269",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/270",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/278",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/281",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/282",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/288",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/289",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/294",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/295",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/296",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/299",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/304",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/306",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/309",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/310",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/312",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/318",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/319",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/331",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/333",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/347",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/352",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/354",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/355",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/356",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/357",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/365",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/366",
+                "http://taica.course/cp/data/cutlery_img_r1/episode/367"
+              ],
+              "verifier": "object_relation"
+            }
+          ],
+          "coverage": [
+            {
+              "req": {
+                "iri": "http://taica.course/cp/data/cutlery_img_r1/spec/object_relation/fork_from_knife",
+                "obj": "fork",
+                "phrases": [],
+                "x0": 0.0,
+                "x1": 0.2,
+                "y0": -0.2,
+                "y1": 0.0,
+                "nx": 4,
+                "ny": 4,
+                "min_episodes": 3,
+                "ref": "knife"
+              },
+              "counts": [
+                [
+                  10,
+                  10,
+                  11,
+                  14
+                ],
+                [
+                  16,
+                  28,
+                  23,
+                  17
+                ],
+                [
+                  18,
+                  21,
+                  28,
+                  19
+                ],
+                [
+                  14,
+                  24,
+                  20,
+                  18
+                ]
+              ],
+              "outside": 86
+            }
+          ]
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "comparisons": [],
+  "combined": []
+}

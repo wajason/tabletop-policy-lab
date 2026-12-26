@@ -1,0 +1,12 @@
+{
+  "task": "HCIS-CutleryArrangement-SingleArm-v0",
+  "init_pos": {
+    "knife": [6.95, 3.15, 0.75],
+    "fork": [7.05, 3.08, 0.75]
+  },
+  "pose_ranges": {
+    "knife": {"x": [-0.11, 0.11], "y": [-0.11, 0.11]},
+    "fork": {"x": [-0.11, 0.11], "y": [-0.08, 0.08]}
+  },
+  "note": "the required area of my_specs/cutlery_arrangement/object_pose.ttl widened by 3 cm on every side (the fork not toward the plate); light and text forms stay those of the public evaluation. Evaluation only: success inside against outside the data's coverage. Fixed before any policy was evaluated on it."
+}

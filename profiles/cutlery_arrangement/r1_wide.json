@@ -1,0 +1,52 @@
+{
+  "task": "HCIS-CutleryArrangement-SingleArm-v0",
+  "init_pos": {
+    "knife": [
+      6.95,
+      3.15,
+      0.75
+    ],
+    "fork": [
+      7.05,
+      3.065,
+      0.75
+    ]
+  },
+  "pose_ranges": {
+    "knife": {
+      "x": [
+        -0.08,
+        0.08
+      ],
+      "y": [
+        -0.08,
+        0.08
+      ]
+    },
+    "fork": {
+      "x": [
+        -0.08,
+        0.08
+      ],
+      "y": [
+        -0.065,
+        0.065
+      ]
+    }
+  },
+  "light": {
+    "intensity_range": [
+      2000.0,
+      9000.0
+    ],
+    "color_temperature_range": [
+      2700.0,
+      7000.0
+    ]
+  },
+  "reference_weights": {
+    "name": 0.5,
+    "color": 0.5
+  },
+  "note": "public eval area widened (see spec rationale); light = spec range; text forms 50/50. Fixed before any policy result."
+}

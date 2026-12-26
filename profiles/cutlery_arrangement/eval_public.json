@@ -1,0 +1,52 @@
+{
+  "task": "HCIS-CutleryArrangement-SingleArm-v0",
+  "note": "mirror of eval/cutlery_arrangement_eval.py",
+  "init_pos": {
+    "knife": [
+      6.95,
+      3.15,
+      0.75
+    ],
+    "fork": [
+      7.05,
+      3.05,
+      0.75
+    ]
+  },
+  "pose_ranges": {
+    "knife": {
+      "x": [
+        -0.05,
+        0.05
+      ],
+      "y": [
+        -0.05,
+        0.05
+      ]
+    },
+    "fork": {
+      "x": [
+        -0.05,
+        0.05
+      ],
+      "y": [
+        -0.05,
+        0.05
+      ]
+    }
+  },
+  "light": {
+    "intensity_range": [
+      2500.0,
+      8000.0
+    ],
+    "color_temperature_range": [
+      3000.0,
+      6500.0
+    ]
+  },
+  "reference_weights": {
+    "name": 0.5,
+    "color": 0.5
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "task": "HCIS-CutleryArrangement-SingleArm-v0",
+  "init_pos": {
+    "knife": [
+      6.95,
+      3.15,
+      0.75
+    ],
+    "fork": [
+      7.05,
+      3.08,
+      0.75
+    ]
+  },
+  "pose_ranges": {
+    "knife": {
+      "x": [
+        -0.11,
+        0.11
+      ],
+      "y": [
+        -0.11,
+        0.11
+      ]
+    },
+    "fork": {
+      "x": [
+        -0.11,
+        0.11
+      ],
+      "y": [
+        -0.08,
+        0.08
+      ]
+    }
+  },
+  "light": {
+    "intensity_range": [
+      2000.0,
+      9000.0
+    ],
+    "color_temperature_range": [
+      2700.0,
+      7000.0
+    ]
+  },
+  "reference_weights": {
+    "name": 0.5,
+    "color": 0.5
+  },
+  "note": "second collection round: start areas of eval_beyond.json (3 cm wider than the first requirement), light and text forms of r1_wide.json."
+}

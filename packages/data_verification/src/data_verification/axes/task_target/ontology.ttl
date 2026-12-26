@@ -1,0 +1,88 @@
+# OWL vocabulary of the Task Target axis (extends ontology/core.ttl). Added for the instructed pick
+# "pick the block the instruction names" (HCIS-ToyColorPick-SingleArm-v0).
+#
+# In a language-conditioned task the same scene holds several candidate objects, and the instruction
+# says which one to manipulate. A policy has to have seen each object being the target, wherever that
+# object starts: coverage of the Object Poses axis (positions of all objects, whatever the target) and
+# of the Object Properties axis (phrases, whatever the position) can both be met while, say, the red
+# block was never the target in the far-left cell. This axis checks the joint factor
+# (target object x its initial position).
+#
+# A TaskTargetAxis has TargetPositionRequirements. A requirement names one TaskObject, the phrases
+# that make it the target (cp:targetPhrase: an episode whose task text contains one of them, as whole
+# words, has that object as its target; the longest phrase over all requirements wins), and a
+# TargetAreaConfiguration whose grid splits the area into cells; every cell needs at least
+# minEpisodesPerCell episodes in which the object is the target and starts inside the cell.
+#
+# Derived by the verifier, never written by hand:
+#   verify   each requirement's per-cell target-episode counts (cp:TargetCellCount).
+#   compare  one cp:TargetPlacement per finished run: its target, the cell its target started in and
+#            whether the dataset covers that (target, cell).
+
+@prefix cp:      <http://taica.course/cp/ontology#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<http://taica.course/cp/ontology/task_target> a owl:Ontology ;
+    dcterms:title "Task Target axis (target object x position)"@en ;
+    owl:imports <http://taica.course/cp/ontology> ;
+    owl:versionIRI <http://taica.course/cp/ontology/task_target/1.0.0> .
+
+# ---- Classes ----------------------------------------------------------------
+
+cp:TaskTargetAxis a owl:Class ;
+    rdfs:subClassOf
+        cp:GeneralizationAxis ,
+        [ a owl:Restriction ; owl:onProperty cp:hasRequirement ; owl:allValuesFrom cp:TargetPositionRequirement ] ;
+    rdfs:label "Task Target"@en ;
+    rdfs:comment "Which of several candidate objects the instruction names, jointly with where that object starts. Combines STAR-Gen S-PROP (the words that select the object) with VB-POSE (its position)."@en .
+
+cp:TargetPositionRequirement a owl:Class ;
+    rdfs:subClassOf
+        cp:AxisRequirement ,
+        [ a owl:Restriction ; owl:onProperty cp:hasTaskObject ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass cp:TaskObject ] ,
+        [ a owl:Restriction ; owl:onProperty cp:targetPhrase ; owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:string ] ,
+        [ a owl:Restriction ; owl:onProperty cp:hasTargetArea ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass cp:TargetAreaConfiguration ] ,
+        [ a owl:Restriction ; owl:onProperty cp:minEpisodesPerCell ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:positiveInteger ] ;
+    rdfs:label "Target Position Requirement"@en ;
+    rdfs:comment "One task object as the target: the phrases that select it, the area its initial position should cover as a target, the grid, and the minimum number of target episodes per cell."@en .
+
+cp:TargetAreaConfiguration a owl:Class ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty cp:areaXMin ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:decimal ] ,
+        [ a owl:Restriction ; owl:onProperty cp:areaXMax ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:decimal ] ,
+        [ a owl:Restriction ; owl:onProperty cp:areaYMin ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:decimal ] ,
+        [ a owl:Restriction ; owl:onProperty cp:areaYMax ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:decimal ] ,
+        [ a owl:Restriction ; owl:onProperty cp:numCellW ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:positiveInteger ] ,
+        [ a owl:Restriction ; owl:onProperty cp:numCellH ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:positiveInteger ] ;
+    rdfs:label "Target Area Configuration"@en ;
+    rdfs:comment "Rectangle (env frame, metres) and grid (numCellW x numCellH cells) for the initial position of a target object."@en .
+
+cp:TargetCellCount a owl:Class ;
+    rdfs:label "Target Cell Count"@en ;
+    rdfs:comment "Derived by verify: target episodes of one requirement starting in one cell (cellI, cellJ)."@en .
+
+cp:TargetPlacement a owl:Class ;
+    rdfs:label "Target Placement"@en ;
+    rdfs:comment "Derived by compare: one finished run, its target requirement (none when the instruction names no listed target), the cell its target started in and whether the dataset covers it."@en .
+
+# ---- Properties ---------------------------------------------------------------
+
+cp:targetPhrase a owl:DatatypeProperty ;
+    rdfs:domain cp:TargetPositionRequirement ; rdfs:range xsd:string ;
+    rdfs:label "target phrase"@en ;
+    rdfs:comment "A phrase of the task text that makes the requirement's object the target (whole words, case-insensitive), e.g. \"triangle\" or \"red object\"."@en .
+
+cp:hasTargetArea a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain cp:TargetPositionRequirement ; rdfs:range cp:TargetAreaConfiguration ;
+    rdfs:label "has target area"@en .
+
+cp:hasTargetCellCount a owl:ObjectProperty ;
+    rdfs:domain cp:TargetPositionRequirement ; rdfs:range cp:TargetCellCount ;
+    rdfs:label "has target cell count"@en .
+
+cp:ofTarget a owl:ObjectProperty ;
+    rdfs:domain cp:TargetPlacement ; rdfs:range cp:TargetPositionRequirement ;
+    rdfs:label "of target"@en .

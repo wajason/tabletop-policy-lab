@@ -1,0 +1,60 @@
+# Task Target axis for the advanced task HCIS-ToyColorSequence-SingleArm-v0: two blocks go into the box in a stated order.
+#
+# "put the triangle into the storage box first, then the cylinder." has six forms, one per ordered pair. The other axes
+# check where every block starts and how it is named, each on its own; they can all be met while an order never occurs, or never
+# with the first block in part of its area. Here every ordered pair is a requirement of its own: its phrase is the whole order,
+# and it needs episodes in every cell of the area in which its first block starts.
+#
+# Values: areas as in the Object Poses spec, 2 x 2 cells of 5 cm, at least 5 episodes per cell and pair (376 episodes give
+# about 15.7). Fixed on 26 December before the first recording of this task.
+
+@prefix cp:   <http://taica.course/cp/ontology#> .
+@prefix spec: <http://taica.course/cp/spec/mine#> .
+
+spec:task_target_axis a cp:TaskTargetAxis .
+
+spec:green_block a cp:TaskObject ; cp:name "green_block" .
+spec:blue_block a cp:TaskObject ; cp:name "blue_block" .
+spec:red_block a cp:TaskObject ; cp:name "red_block" .
+
+spec:task_target_axis cp:hasRequirement spec:green_then_blue .
+spec:green_then_blue a cp:TargetPositionRequirement ;
+    cp:hasTaskObject spec:green_block ; cp:hasTargetArea spec:green_then_blue_area ; cp:minEpisodesPerCell 5 ;
+    cp:targetPhrase "bridge into the storage box first, then the cylinder" , "green object into the storage box first, then the blue object" .
+spec:green_then_blue_area a cp:TargetAreaConfiguration ;
+    cp:areaXMin 3.4 ; cp:areaXMax 3.5 ; cp:areaYMin 0.77 ; cp:areaYMax 0.87 ; cp:numCellW 2 ; cp:numCellH 2 .
+
+spec:task_target_axis cp:hasRequirement spec:green_then_red .
+spec:green_then_red a cp:TargetPositionRequirement ;
+    cp:hasTaskObject spec:green_block ; cp:hasTargetArea spec:green_then_red_area ; cp:minEpisodesPerCell 5 ;
+    cp:targetPhrase "bridge into the storage box first, then the triangle" , "green object into the storage box first, then the red object" .
+spec:green_then_red_area a cp:TargetAreaConfiguration ;
+    cp:areaXMin 3.4 ; cp:areaXMax 3.5 ; cp:areaYMin 0.77 ; cp:areaYMax 0.87 ; cp:numCellW 2 ; cp:numCellH 2 .
+
+spec:task_target_axis cp:hasRequirement spec:blue_then_green .
+spec:blue_then_green a cp:TargetPositionRequirement ;
+    cp:hasTaskObject spec:blue_block ; cp:hasTargetArea spec:blue_then_green_area ; cp:minEpisodesPerCell 5 ;
+    cp:targetPhrase "cylinder into the storage box first, then the bridge" , "blue object into the storage box first, then the green object" .
+spec:blue_then_green_area a cp:TargetAreaConfiguration ;
+    cp:areaXMin 3.28 ; cp:areaXMax 3.38 ; cp:areaYMin 0.77 ; cp:areaYMax 0.87 ; cp:numCellW 2 ; cp:numCellH 2 .
+
+spec:task_target_axis cp:hasRequirement spec:blue_then_red .
+spec:blue_then_red a cp:TargetPositionRequirement ;
+    cp:hasTaskObject spec:blue_block ; cp:hasTargetArea spec:blue_then_red_area ; cp:minEpisodesPerCell 5 ;
+    cp:targetPhrase "cylinder into the storage box first, then the triangle" , "blue object into the storage box first, then the red object" .
+spec:blue_then_red_area a cp:TargetAreaConfiguration ;
+    cp:areaXMin 3.28 ; cp:areaXMax 3.38 ; cp:areaYMin 0.77 ; cp:areaYMax 0.87 ; cp:numCellW 2 ; cp:numCellH 2 .
+
+spec:task_target_axis cp:hasRequirement spec:red_then_green .
+spec:red_then_green a cp:TargetPositionRequirement ;
+    cp:hasTaskObject spec:red_block ; cp:hasTargetArea spec:red_then_green_area ; cp:minEpisodesPerCell 5 ;
+    cp:targetPhrase "triangle into the storage box first, then the bridge" , "red object into the storage box first, then the green object" .
+spec:red_then_green_area a cp:TargetAreaConfiguration ;
+    cp:areaXMin 3.34 ; cp:areaXMax 3.44 ; cp:areaYMin 0.67 ; cp:areaYMax 0.77 ; cp:numCellW 2 ; cp:numCellH 2 .
+
+spec:task_target_axis cp:hasRequirement spec:red_then_blue .
+spec:red_then_blue a cp:TargetPositionRequirement ;
+    cp:hasTaskObject spec:red_block ; cp:hasTargetArea spec:red_then_blue_area ; cp:minEpisodesPerCell 5 ;
+    cp:targetPhrase "triangle into the storage box first, then the cylinder" , "red object into the storage box first, then the blue object" .
+spec:red_then_blue_area a cp:TargetAreaConfiguration ;
+    cp:areaXMin 3.34 ; cp:areaXMax 3.44 ; cp:areaYMin 0.67 ; cp:areaYMax 0.77 ; cp:numCellW 2 ; cp:numCellH 2 .

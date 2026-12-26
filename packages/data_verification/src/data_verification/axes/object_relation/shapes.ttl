@@ -1,0 +1,33 @@
+# SHACL rules of the Object Relation axis (dataset side; extends shapes/dataset.ttl).
+#
+# Severity:
+#   sh:Violation - dataset fails verification (malformed spec)
+#
+# The per-cell counts are computed in Python (coverage.py) and reported as findings.
+
+@prefix cp:   <http://taica.course/cp/ontology#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+cp:RelativePositionRequirementShape a sh:NodeShape ;
+    sh:targetClass cp:RelativePositionRequirement ;
+    sh:property [ sh:path cp:hasTaskObject ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "A relative position requirement needs exactly one cp:hasTaskObject" ] ;
+    sh:property [ sh:path cp:relativeTo ; sh:minCount 1 ; sh:maxCount 1 ; sh:disjoint cp:hasTaskObject ;
+                  sh:message "A relative position requirement needs exactly one cp:relativeTo, another object than its cp:hasTaskObject" ] ;
+    sh:property [ sh:path cp:hasOffsetArea ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "A relative position requirement needs exactly one cp:hasOffsetArea" ] ;
+    sh:property [ sh:path cp:whenTextContains ; sh:datatype xsd:string ; sh:message "cp:whenTextContains must be a string" ] ;
+    sh:property [ sh:path cp:minEpisodesPerCell ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ;
+                  sh:minInclusive 1 ; sh:message "minEpisodesPerCell must be one whole number of at least 1" ] .
+
+cp:OffsetAreaConfigurationShape a sh:NodeShape ;
+    sh:targetClass cp:OffsetAreaConfiguration ;
+    sh:property [ sh:path cp:areaXMin ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cp:areaXMax ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cp:areaYMin ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cp:areaYMax ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cp:minDistance ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0.0 ;
+                  sh:message "cp:minDistance must be one positive decimal (metres)" ] ;
+    sh:property [ sh:path cp:numCellW ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ;
+    sh:property [ sh:path cp:numCellH ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] .

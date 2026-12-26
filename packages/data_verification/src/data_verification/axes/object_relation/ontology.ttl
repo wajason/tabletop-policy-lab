@@ -1,0 +1,94 @@
+# OWL vocabulary of the Object Relation axis (extends ontology/core.ttl). Added to the three original axes.
+#
+# The Object Poses axis checks where each object starts, one object at a time. Two objects can each
+# cover their own area while some placements relative to each other never occur, for example the fork
+# right beside the knife, where a gripper can take both. This axis checks the joint factor: the start
+# position of one object relative to another.
+#
+# An ObjectRelationAxis has RelativePositionRequirements. A requirement names an object, the object it
+# is measured from (cp:relativeTo), and an OffsetAreaConfiguration: a rectangle of offsets (object minus
+# reference, metres, axes of the env frame) with a grid. Every cell needs at least minEpisodesPerCell
+# episodes that start with such an offset. With cp:whenTextContains, only episodes whose task text
+# contains one of the phrases count (an instruction that selects the object: target x distractor).
+#
+# Derived by the verifier, never written by hand:
+#   verify   each requirement's per-cell episode counts (cp:OffsetCellCount).
+#   compare  one cp:OffsetPlacement per finished run and requirement that applies to it.
+
+@prefix cp:      <http://taica.course/cp/ontology#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<http://taica.course/cp/ontology/object_relation> a owl:Ontology ;
+    dcterms:title "Object Relation axis (start position of one object relative to another)"@en ;
+    owl:imports <http://taica.course/cp/ontology> ;
+    owl:versionIRI <http://taica.course/cp/ontology/object_relation/1.1.0> .
+
+# ---- Classes ----------------------------------------------------------------
+
+cp:ObjectRelationAxis a owl:Class ;
+    rdfs:subClassOf
+        cp:GeneralizationAxis ,
+        [ a owl:Restriction ; owl:onProperty cp:hasRequirement ; owl:allValuesFrom cp:RelativePositionRequirement ] ;
+    rdfs:label "Object Relation"@en ;
+    rdfs:comment "Where one object starts relative to another. A joint factor over STAR-Gen VB-POSE of two objects."@en .
+
+cp:RelativePositionRequirement a owl:Class ;
+    rdfs:subClassOf
+        cp:AxisRequirement ,
+        [ a owl:Restriction ; owl:onProperty cp:hasTaskObject ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass cp:TaskObject ] ,
+        [ a owl:Restriction ; owl:onProperty cp:relativeTo ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass cp:TaskObject ] ,
+        [ a owl:Restriction ; owl:onProperty cp:hasOffsetArea ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass cp:OffsetAreaConfiguration ] ,
+        [ a owl:Restriction ; owl:onProperty cp:minEpisodesPerCell ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:positiveInteger ] ;
+    rdfs:label "Relative Position Requirement"@en ;
+    rdfs:comment "An object, the object it is measured from, the rectangle of start offsets to cover, the grid, and the minimum number of episodes per cell; optionally the phrases that restrict it to some instructions."@en .
+
+cp:OffsetAreaConfiguration a owl:Class ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty cp:areaXMin ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:decimal ] ,
+        [ a owl:Restriction ; owl:onProperty cp:areaXMax ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:decimal ] ,
+        [ a owl:Restriction ; owl:onProperty cp:areaYMin ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:decimal ] ,
+        [ a owl:Restriction ; owl:onProperty cp:areaYMax ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:decimal ] ,
+        [ a owl:Restriction ; owl:onProperty cp:numCellW ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:positiveInteger ] ,
+        [ a owl:Restriction ; owl:onProperty cp:numCellH ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onDataRange xsd:positiveInteger ] ;
+    rdfs:label "Offset Area Configuration"@en ;
+    rdfs:comment "Rectangle (object minus reference object, metres) and grid (numCellW x numCellH cells) of start offsets."@en .
+
+cp:OffsetCellCount a owl:Class ;
+    rdfs:label "Offset Cell Count"@en ;
+    rdfs:comment "Derived by verify: episodes of one requirement whose start offset lies in one cell (cellI, cellJ)."@en .
+
+cp:OffsetPlacement a owl:Class ;
+    rdfs:label "Offset Placement"@en ;
+    rdfs:comment "Derived by compare: one finished run, a requirement that applies to it, the cell of its start offset and whether the dataset covers it."@en .
+
+# ---- Properties ---------------------------------------------------------------
+
+cp:relativeTo a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain cp:RelativePositionRequirement ; rdfs:range cp:TaskObject ;
+    rdfs:label "relative to"@en ;
+    rdfs:comment "The object from which the offset is measured."@en .
+
+cp:hasOffsetArea a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain cp:RelativePositionRequirement ; rdfs:range cp:OffsetAreaConfiguration ;
+    rdfs:label "has offset area"@en .
+
+cp:minDistance a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain cp:OffsetAreaConfiguration ; rdfs:range xsd:decimal ;
+    rdfs:label "minimum distance"@en ;
+    rdfs:comment "The task never starts with the two objects closer than this (metres). Cells of the grid in which every offset is shorter are not required. Optional."@en .
+
+cp:whenTextContains a owl:DatatypeProperty ;
+    rdfs:domain cp:RelativePositionRequirement ; rdfs:range xsd:string ;
+    rdfs:label "when text contains"@en ;
+    rdfs:comment "The requirement counts only episodes and runs whose task text contains one of these phrases (whole words, case-insensitive). Without it, all count."@en .
+
+cp:hasOffsetCellCount a owl:ObjectProperty ;
+    rdfs:domain cp:RelativePositionRequirement ; rdfs:range cp:OffsetCellCount ;
+    rdfs:label "has offset cell count"@en .
+
+cp:ofRelation a owl:ObjectProperty ;
+    rdfs:domain cp:OffsetPlacement ; rdfs:range cp:RelativePositionRequirement ;
+    rdfs:label "of relation"@en .

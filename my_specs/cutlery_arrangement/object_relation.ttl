@@ -1,0 +1,29 @@
+# Object Relation axis for the cutlery task: where the fork starts relative to the knife.
+#
+# Object Poses checks both areas one at a time. A dataset can fill every cell of both and still miss the fork right
+# beside the knife, the placement in which earlier demonstrators and policies failed most. Offset: fork minus knife.
+#
+# Values: the offsets that the public evaluation can produce (centres (0.10, -0.10) m apart, each object moves by up to
+# 5 cm per axis, so 0..0.20 and -0.20..0 m), in 4 x 4 cells of 5 cm. At least 3 episodes per cell, as in Object Poses.
+# Since the simulator version of 14 December the fork and the knife start at least 8 cm apart (cp:minDistance), so the cell
+# nearest to the knife, at most 7.07 cm away, cannot occur; the other 15 cells are required.
+# Added on 24 December, after the low-dimensional datasets and before any image dataset was recorded.
+
+@prefix cp:   <http://taica.course/cp/ontology#> .
+@prefix spec: <http://taica.course/cp/spec/mine#> .
+
+spec:object_relation_axis a cp:ObjectRelationAxis ; cp:hasRequirement spec:fork_from_knife .
+
+spec:fork_from_knife a cp:RelativePositionRequirement ;
+    cp:hasTaskObject spec:fork ; cp:relativeTo spec:knife ;
+    cp:hasOffsetArea spec:fork_from_knife_area ;
+    cp:minEpisodesPerCell 3 .
+
+spec:fork a cp:TaskObject ; cp:name "fork" .
+spec:knife a cp:TaskObject ; cp:name "knife" .
+
+spec:fork_from_knife_area a cp:OffsetAreaConfiguration ;
+    cp:areaXMin 0.0 ; cp:areaXMax 0.2 ;
+    cp:areaYMin -0.2 ; cp:areaYMax 0.0 ;
+    cp:numCellW 4 ; cp:numCellH 4 ;
+    cp:minDistance 0.08 .

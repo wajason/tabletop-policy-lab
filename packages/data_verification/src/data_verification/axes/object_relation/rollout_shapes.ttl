@@ -1,0 +1,7 @@
+# SHACL rules of the Object Relation axis (rollout side; extends shapes/rollout.ttl).
+#
+# None beyond the core rules: a finished run without the needed start positions is reported by
+# coverage.py as not covered.
+
+@prefix cp:   <http://taica.course/cp/ontology#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .

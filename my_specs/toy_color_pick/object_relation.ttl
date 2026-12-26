@@ -1,0 +1,65 @@
+# Object Relation axis for the instructed pick task: where the target starts relative to each other block.
+#
+# Task Target checks that every block has been the target in every cell of its own area. The policy also has to pick the
+# target when another block is close to it, or on its other side. For every target and every other block: the start
+# offset (target minus other block), only in episodes whose text names this target.
+#
+# Values: the offsets that the public evaluation can produce (each block moves by up to 3 cm per axis, so 6 cm around the
+# offset of the two centres), in 2 x 2 cells (nearer or farther along each axis), at least 5 episodes per cell.
+# Added on 24 December, before any image dataset was recorded.
+
+@prefix cp:   <http://taica.course/cp/ontology#> .
+@prefix spec: <http://taica.course/cp/spec/mine#> .
+
+spec:object_relation_axis a cp:ObjectRelationAxis .
+spec:green_block a cp:TaskObject ; cp:name "green_block" .
+spec:blue_block a cp:TaskObject ; cp:name "blue_block" .
+spec:red_block a cp:TaskObject ; cp:name "red_block" .
+
+spec:object_relation_axis cp:hasRequirement spec:green_block_from_blue_block .
+spec:green_block_from_blue_block a cp:RelativePositionRequirement ;
+    cp:hasTaskObject spec:green_block ; cp:relativeTo spec:blue_block ; cp:whenTextContains "bridge" , "green object" ;
+    cp:hasOffsetArea spec:green_block_from_blue_block_area ; cp:minEpisodesPerCell 5 .
+spec:green_block_from_blue_block_area a cp:OffsetAreaConfiguration ;
+    cp:areaXMin 0.06 ; cp:areaXMax 0.18 ; cp:areaYMin -0.06 ; cp:areaYMax 0.06 ;
+    cp:numCellW 2 ; cp:numCellH 2 .
+
+spec:object_relation_axis cp:hasRequirement spec:green_block_from_red_block .
+spec:green_block_from_red_block a cp:RelativePositionRequirement ;
+    cp:hasTaskObject spec:green_block ; cp:relativeTo spec:red_block ; cp:whenTextContains "bridge" , "green object" ;
+    cp:hasOffsetArea spec:green_block_from_red_block_area ; cp:minEpisodesPerCell 5 .
+spec:green_block_from_red_block_area a cp:OffsetAreaConfiguration ;
+    cp:areaXMin 0.00 ; cp:areaXMax 0.12 ; cp:areaYMin 0.04 ; cp:areaYMax 0.16 ;
+    cp:numCellW 2 ; cp:numCellH 2 .
+
+spec:object_relation_axis cp:hasRequirement spec:blue_block_from_green_block .
+spec:blue_block_from_green_block a cp:RelativePositionRequirement ;
+    cp:hasTaskObject spec:blue_block ; cp:relativeTo spec:green_block ; cp:whenTextContains "cylinder" , "blue object" ;
+    cp:hasOffsetArea spec:blue_block_from_green_block_area ; cp:minEpisodesPerCell 5 .
+spec:blue_block_from_green_block_area a cp:OffsetAreaConfiguration ;
+    cp:areaXMin -0.18 ; cp:areaXMax -0.06 ; cp:areaYMin -0.06 ; cp:areaYMax 0.06 ;
+    cp:numCellW 2 ; cp:numCellH 2 .
+
+spec:object_relation_axis cp:hasRequirement spec:blue_block_from_red_block .
+spec:blue_block_from_red_block a cp:RelativePositionRequirement ;
+    cp:hasTaskObject spec:blue_block ; cp:relativeTo spec:red_block ; cp:whenTextContains "cylinder" , "blue object" ;
+    cp:hasOffsetArea spec:blue_block_from_red_block_area ; cp:minEpisodesPerCell 5 .
+spec:blue_block_from_red_block_area a cp:OffsetAreaConfiguration ;
+    cp:areaXMin -0.12 ; cp:areaXMax -0.00 ; cp:areaYMin 0.04 ; cp:areaYMax 0.16 ;
+    cp:numCellW 2 ; cp:numCellH 2 .
+
+spec:object_relation_axis cp:hasRequirement spec:red_block_from_green_block .
+spec:red_block_from_green_block a cp:RelativePositionRequirement ;
+    cp:hasTaskObject spec:red_block ; cp:relativeTo spec:green_block ; cp:whenTextContains "triangle" , "red object" ;
+    cp:hasOffsetArea spec:red_block_from_green_block_area ; cp:minEpisodesPerCell 5 .
+spec:red_block_from_green_block_area a cp:OffsetAreaConfiguration ;
+    cp:areaXMin -0.12 ; cp:areaXMax -0.00 ; cp:areaYMin -0.16 ; cp:areaYMax -0.04 ;
+    cp:numCellW 2 ; cp:numCellH 2 .
+
+spec:object_relation_axis cp:hasRequirement spec:red_block_from_blue_block .
+spec:red_block_from_blue_block a cp:RelativePositionRequirement ;
+    cp:hasTaskObject spec:red_block ; cp:relativeTo spec:blue_block ; cp:whenTextContains "triangle" , "red object" ;
+    cp:hasOffsetArea spec:red_block_from_blue_block_area ; cp:minEpisodesPerCell 5 .
+spec:red_block_from_blue_block_area a cp:OffsetAreaConfiguration ;
+    cp:areaXMin 0.00 ; cp:areaXMax 0.12 ; cp:areaYMin -0.16 ; cp:areaYMax -0.04 ;
+    cp:numCellW 2 ; cp:numCellH 2 .

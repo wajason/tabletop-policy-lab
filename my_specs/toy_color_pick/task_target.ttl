@@ -1,0 +1,83 @@
+# Task Target axis (target object x initial position), for the instructed pick
+# HCIS-ToyColorPick-SingleArm-v0: the instruction names one of the three blocks,
+# and only that block goes into the box.
+#
+# Object Poses checks where every block starts, whatever the target; Object
+# Properties checks how the blocks are named, wherever they start. Both can be
+# met while a block was never the target in part of its area. This axis checks
+# the joint factor: for each block, the episodes in which it is the target, per
+# cell of the area where it starts.
+#
+# The target of an episode is read from its task text: the block whose
+# cp:targetPhrase appears in it (whole words, case-insensitive; the longest
+# phrase wins). The phrases are the task's object_references (name and color
+# form), already filled in; leave them unchanged. Fill in every "TODO" in a copy
+# of this file, then verify your dataset with it:
+#
+#   uv run python scripts/store.py verify --store stores/<repo_name> --spec <your copy>
+#
+# Values: the Object Poses areas of each block (public evaluation area widened by 2 cm),
+# 3 x 3 cells, at least 3 target episodes per cell (expected about 11 with 300 episodes,
+# one third per target). Fixed before any policy result.
+#
+# Units and frame: metres, env-local frame (as object_position.<name>).
+# One block per target object.
+
+@prefix cp:   <http://taica.course/cp/ontology#> .
+@prefix spec: <http://taica.course/cp/spec/mine#> .
+
+spec:task_target_axis a cp:TaskTargetAxis .
+
+# --- BEGIN TARGET ---
+spec:task_target_axis cp:hasRequirement spec:green_block_target .
+
+spec:green_block_target a cp:TargetPositionRequirement ;
+    cp:hasTaskObject spec:green_block ;
+    cp:targetPhrase "bridge" , "green object" ;
+    cp:hasTargetArea spec:green_block_target_area ;
+    # Minimum number of episodes in which this block is the target and starts
+    # inside each cell. Whole number, e.g. 2.
+    cp:minEpisodesPerCell 3 .
+
+spec:green_block a cp:TaskObject ; cp:name "green_block" .
+
+spec:green_block_target_area a cp:TargetAreaConfiguration ;
+    # Rectangle where the block may start, and the grid (cells along x and y).
+    cp:areaXMin 3.4 ; cp:areaXMax 3.5 ;
+    cp:areaYMin 0.77 ; cp:areaYMax 0.87 ;
+    cp:numCellW 3 ; cp:numCellH 3 .
+# --- END TARGET ---
+
+# --- BEGIN TARGET ---
+spec:task_target_axis cp:hasRequirement spec:blue_block_target .
+
+spec:blue_block_target a cp:TargetPositionRequirement ;
+    cp:hasTaskObject spec:blue_block ;
+    cp:targetPhrase "cylinder" , "blue object" ;
+    cp:hasTargetArea spec:blue_block_target_area ;
+    cp:minEpisodesPerCell 3 .
+
+spec:blue_block a cp:TaskObject ; cp:name "blue_block" .
+
+spec:blue_block_target_area a cp:TargetAreaConfiguration ;
+    cp:areaXMin 3.28 ; cp:areaXMax 3.38 ;
+    cp:areaYMin 0.77 ; cp:areaYMax 0.87 ;
+    cp:numCellW 3 ; cp:numCellH 3 .
+# --- END TARGET ---
+
+# --- BEGIN TARGET ---
+spec:task_target_axis cp:hasRequirement spec:red_block_target .
+
+spec:red_block_target a cp:TargetPositionRequirement ;
+    cp:hasTaskObject spec:red_block ;
+    cp:targetPhrase "triangle" , "red object" ;
+    cp:hasTargetArea spec:red_block_target_area ;
+    cp:minEpisodesPerCell 3 .
+
+spec:red_block a cp:TaskObject ; cp:name "red_block" .
+
+spec:red_block_target_area a cp:TargetAreaConfiguration ;
+    cp:areaXMin 3.34 ; cp:areaXMax 3.44 ;
+    cp:areaYMin 0.67 ; cp:areaYMax 0.77 ;
+    cp:numCellW 3 ; cp:numCellH 3 .
+# --- END TARGET ---

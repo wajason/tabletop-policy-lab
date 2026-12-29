@@ -69,13 +69,15 @@ flowchart LR
 
 ## Headline Benchmarks & Cross-GPU Reproduction
 
-All headline evaluations run once on **256 unseen public seed-42 starts**, then independently repeat on a separate **NVIDIA RTX 4090 (24 GB, driver 575, Isaac Sim Docker)** using identical public evaluation files (start positions matched within $2\times 10^{-6}\,\text{m}$):
+All headline evaluations run once on **256 unseen public seed-42 starts** in native cloud environments (A100 training; RTX 6000 Ada / L40S native rendering & evaluation), then independently repeat on a separate **NVIDIA RTX 4090 (24 GB, driver 575) inside an Isaac Sim Docker container** using identical public evaluation files (start positions matched within $2\times 10^{-6}\,\text{m}$):
 
-| Task & Policy (`HF rev.`) | Original Run (95% CI) | Independent RTX 4090 Repeat (95% CI) | Pooled (512 eps) | Exact McNemar $p$ | Key Reliability Metric |
+| Task & Policy (`HF rev.`) | Native Cloud Run (RTX 6000 Ada / L40S) | Independent Docker Repeat (RTX 4090 24 GB) | Pooled (512 eps) | Exact McNemar $p$ | Key Reliability Metric |
 |---|---|---|---|---|---|
 | **Cutlery Arrangement** (`1701685`) | **243/256** (94.9%, [91.5, 97.0]) | **249/256** (97.3%, [94.5, 98.7]) | **492/512 (96.1%)** | `0.18` | Only 3/13 failures repeat across GPUs |
 | **Ordered Two-Block** (`b6a3f15`) | **239/256** (93.4%, [89.6, 95.8]) | **238/256** (93.0%, [89.2, 95.5]) | **477/512 (93.2%)** | `1.00` | **0/512** wrong order · **512/512** first block right |
 | **Out-of-Coverage Stress Test** ($\pm 7$ cm) | **53/64** (82.8%, [71.8, 90.1]) | — (validation seed 7, 2 cm beyond training) | — | — | **0/64** wrong order · **64/64** first block right |
+
+**Multi-hardware compute parity:** Physics-only low-dim ablations & Diffusion Policy training ran on **NVIDIA A100**; camera recording, multi-model training & primary evaluations ran natively on **NVIDIA RTX 6000 Ada / L40S**; independent reproducibility verification ran inside **Docker on NVIDIA RTX 4090 (24 GB, driver 575)** with statistically indistinguishable performance ($p = 0.18$ and $p = 1.00$).
 
 ### Three Architectures on Identical Demonstrations & Starts
 

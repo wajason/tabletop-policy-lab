@@ -23,14 +23,21 @@
   <table>
     <tr>
       <td align="center" width="50%">
-        <img src="docs/media/cutlery_demo.gif" alt="餐具擺放展示" width="100%"><br>
-        <b>餐具擺放（雙相機＋關節控制）</b><br>
+        <img src="docs/media/cutlery_demo.gif" alt="餐具擺放四宮格隨機展示" width="100%"><br>
+        <b>餐具擺放 — 4 組隨機起點與光線色溫同步展示</b><br>
         <code>243/256 (94.9%)</code> · 跨 GPU RTX 4090 重現：<code>249/256 (97.3%)</code>
       </td>
       <td align="center" width="50%">
-        <img src="docs/media/sequence_demo.gif" alt="依序放兩塊積木展示" width="100%"><br>
-        <b>語言條件依序放置兩塊積木</b><br>
+        <img src="docs/media/sequence_demo.gif" alt="依序放兩塊積木四宮格多順序展示" width="100%"><br>
+        <b>依序放兩塊積木 — 4 種不同順序與形狀／顏色說法</b><br>
         <code>239/256 (93.4%)</code> · 跨 GPU 512 回合順序錯誤 <b>0/512</b>
+      </td>
+    </tr>
+    <tr>
+      <td align="center" colspan="2">
+        <img src="docs/media/same_scene_3way.gif" alt="完全相同場景與光線、只改文字指令之三路對照" width="94%"><br>
+        <b>語言指令接地鐵證 — 完全相同的起始場景與光線，只改變文字指令</b><br>
+        三支影片第 0 幀方塊座標與光影完全一致，僅憑指令驅動手臂分別抓取綠、藍、紅積木（嚴格放開靜止 <code>256/256 = 100.0%</code>）
       </td>
     </tr>
     <tr>

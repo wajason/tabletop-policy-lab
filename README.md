@@ -23,20 +23,27 @@
   <table>
     <tr>
       <td align="center" width="50%">
-        <img src="docs/media/cutlery_demo.gif" alt="Cutlery Arrangement Demo" width="100%"><br>
-        <b>Cutlery Arrangement (Dual RGB + Joints)</b><br>
+        <img src="docs/media/cutlery_demo.gif" alt="Cutlery Arrangement 2x2 Randomized Demos" width="100%"><br>
+        <b>Cutlery Arrangement — 4 Randomized Poses & Lighting</b><br>
         <code>243/256 (94.9%)</code> · Cross-GPU RTX 4090: <code>249/256 (97.3%)</code>
       </td>
       <td align="center" width="50%">
-        <img src="docs/media/sequence_demo.gif" alt="Ordered Two-Block Demo" width="100%"><br>
-        <b>Language-Conditioned Ordered Two-Block Placement</b><br>
+        <img src="docs/media/sequence_demo.gif" alt="Ordered Two-Block 2x2 Multi-Order Demos" width="100%"><br>
+        <b>Ordered Two-Block — 4 Distinct Orders & Wordings</b><br>
         <code>239/256 (93.4%)</code> · <b>0/512</b> wrong-order errors across GPUs
       </td>
     </tr>
     <tr>
       <td align="center" colspan="2">
+        <img src="docs/media/same_scene_3way.gif" alt="Identical Scene, 3 Different Language Instructions" width="94%"><br>
+        <b>Language Grounding Proof — Identical Start Scene & Lighting, Only the Text Changes</b><br>
+        Same pixel-0 block positions across all 3 runs; text alone directs the arm to green, blue, or triangle (<code>256/256 = 100.0%</code> strict release-and-rest)
+      </td>
+    </tr>
+    <tr>
+      <td align="center" colspan="2">
         <img src="docs/media/3models_compare.gif" alt="3-Model Same-Start Comparison" width="90%"><br>
-        <b>Same-Start 3-Architecture Comparison (Ordered Task, validation seed 7)</b><br>
+        <b>Same-Start 3-Architecture Showdown (Ordered Task, validation seed 7)</b><br>
         Diffusion Policy (<code>64/64 = 100.0%</code>) vs. ACT (<code>43/64 = 67.2%</code>) vs. SmolVLA (<code>37/64 = 57.8%</code>)
       </td>
     </tr>
